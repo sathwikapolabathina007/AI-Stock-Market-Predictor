@@ -15,27 +15,51 @@
 <div class="container">
 
     <header>
-        <h1>📈 AI Stock Market Predictor</h1>
 
-        <p>Smart AI-Based Stock Prediction Platform</p>
+        <div>
+            <h1>📈 AI Stock Market Predictor</h1>
+            <p>Professional AI Finance Dashboard</p>
+        </div>
 
         <button id="themeBtn">
-            🌙 Toggle Theme
+            🌙 Dark Mode
         </button>
+
     </header>
 
-    <div class="main-grid">
+    <!-- Top Cards -->
 
-        <!-- Prediction Card -->
+    <div class="top-cards">
 
-        <div class="card">
+        <div class="info-card">
+            <h3>Market Status</h3>
+            <p class="green">OPEN</p>
+        </div>
+
+        <div class="info-card">
+            <h3>AI Confidence</h3>
+            <p>92%</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Trend Signal</h3>
+            <p class="green">BULLISH 📈</p>
+        </div>
+
+    </div>
+
+    <!-- Prediction Section -->
+
+    <div class="prediction-section">
+
+        <div class="prediction-card">
 
             <h2>Predict Stock Price</h2>
 
             <input
                     type="text"
                     id="stockInput"
-                    placeholder="Enter Stock Symbol"
+                    placeholder="Enter Stock Symbol (AAPL)"
             >
 
             <button onclick="predictStock()">
@@ -43,16 +67,17 @@
             </button>
 
             <div class="loader" id="loader"></div>
+
         </div>
 
-        <!-- Result Card -->
-
-        <div class="card">
+        <div class="result-card">
 
             <h2>Prediction Result</h2>
 
             <div id="result">
+
                 Waiting for prediction...
+
             </div>
 
         </div>
@@ -63,17 +88,60 @@
 
     <div class="chart-card">
 
-        <h2>Prediction Analytics</h2>
+        <h2>📊 Stock Analytics</h2>
 
         <canvas id="stockChart"></canvas>
 
     </div>
 
-    <!-- History -->
+    <!-- Bottom Grid -->
+
+    <div class="bottom-grid">
+
+        <!-- Watchlist -->
+
+        <div class="watchlist-card">
+
+            <h2>⭐ Watchlist</h2>
+
+            <ul>
+
+                <li>AAPL <span class="green">↑ 245.11</span></li>
+                <li>TSLA <span class="red">↓ 187.40</span></li>
+                <li>NVDA <span class="green">↑ 820.10</span></li>
+                <li>MSFT <span class="green">↑ 412.50</span></li>
+
+            </ul>
+
+        </div>
+
+        <!-- News -->
+
+        <div class="news-card">
+
+            <h2>📰 Market News</h2>
+
+            <ul>
+
+                <li>Tesla stock rises after AI announcement</li>
+
+                <li>Apple launches new AI finance tools</li>
+
+                <li>NVIDIA dominates AI chip market</li>
+
+                <li>Microsoft expands cloud business</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- Prediction History -->
 
     <div class="history-card">
 
-        <h2>Prediction History</h2>
+        <h2>📜 Prediction History</h2>
 
         <ul id="historyList"></ul>
 

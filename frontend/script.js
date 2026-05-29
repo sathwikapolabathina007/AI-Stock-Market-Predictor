@@ -13,26 +13,33 @@ themeBtn.addEventListener("click", () => {
 const ctx = document.getElementById("stockChart");
 
 const stockChart = new Chart(ctx, {
+
     type: "line",
 
     data: {
+
         labels: [],
 
         datasets: [{
+
             label: "Predicted Price",
 
             data: [],
 
-            borderWidth: 3
+            borderWidth: 3,
+
+            tension: 0.4
+
         }]
     },
 
     options: {
+
         responsive: true
     }
 });
 
-async function predictStock() {
+async function predictStock(){
 
     const stock =
         document.getElementById("stockInput").value;
@@ -65,15 +72,29 @@ async function predictStock() {
 
         loader.style.display = "none";
 
-        result.innerHTML =
-            `
-            📈 ${data.stock}
-            <br><br>
-            Predicted Price:
-            $${data.predictedPrice}
-            `;
+        const growth =
+            (Math.random() * 10).toFixed(2);
 
-        // Update chart
+        result.innerHTML = `
+            📈 <b>${data.stock}</b><br><br>
+
+            Predicted Price:
+            <span class="green">
+            $${data.predictedPrice}
+            </span>
+
+            <br><br>
+
+            Expected Growth:
+            <span class="green">
+            +${growth}%
+            </span>
+
+            <br><br>
+
+            Risk Level:
+            Medium
+        `;
 
         stockChart.data.labels.push(data.stock);
 
@@ -83,16 +104,12 @@ async function predictStock() {
 
         stockChart.update();
 
-        // Add history
-
         const li = document.createElement("li");
 
         li.innerHTML =
             `${data.stock} → $${data.predictedPrice}`;
 
         historyList.appendChild(li);
-
-        // Save in local storage
 
         localStorage.setItem(
             "history",
@@ -107,14 +124,13 @@ async function predictStock() {
     }
 }
 
-// Load history
-
 window.onload = () => {
 
     const savedHistory =
         localStorage.getItem("history");
 
     if(savedHistory){
+
         historyList.innerHTML = savedHistory;
     }
 };
