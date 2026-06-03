@@ -1,113 +1,113 @@
 const result = document.getElementById("result");
-
 const loader = document.getElementById("loader");
-
 const historyList = document.getElementById("historyList");
-
 const themeBtn = document.getElementById("themeBtn");
 
+// Dark Mode
 themeBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark");
 });
 
+// Chart Setup
 const ctx = document.getElementById("stockChart");
 
 const stockChart = new Chart(ctx, {
-
     type: "line",
 
     data: {
-
         labels: [],
-
         datasets: [{
-
-            label: "Predicted Price",
-
+            label: "Stock Price",
             data: [],
-
             borderWidth: 3,
-
             tension: 0.4
-
         }]
     },
 
     options: {
-
         responsive: true
     }
 });
 
-async function predictStock(){
+// Fetch Real Stock Data
+async function predictStock() {
 
     const stock =
-        document.getElementById("stockInput").value;
+        document.getElementById("stockInput")
+        .value
+        .trim()
+        .toUpperCase();
 
-    if(stock === ""){
-        alert("Please enter stock symbol");
+    if (!stock) {
+        alert("Please enter a stock symbol");
         return;
     }
 
     loader.style.display = "block";
 
-    result.innerHTML = "Predicting...";
+    result.innerHTML = "Fetching stock data...";
 
-    try{
+    try {
+
+        const apiKey = "VSAL3BOAU9XZ8SLD";
 
         const response = await fetch(
-            "http://localhost:8080/predict",
-            {
-                method:"POST",
-
-                headers:{
-                    "Content-Type":"application/json"
-                },
-
-                body:JSON.stringify({stock})
-            }
+            `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${stock}&apikey=${apiKey}`
         );
 
         const data = await response.json();
 
+        const quote = data["Global Quote"];
+
+        if (!quote || !quote["05. price"]) {
+
+            loader.style.display = "none";
+
+            result.innerHTML =
+                "❌ Stock not found or API limit reached.";
+
+            return;
+        }
+
+        const price =
+            parseFloat(quote["05. price"]);
+
+        const change =
+            quote["10. change percent"];
+
         loader.style.display = "none";
 
-        const growth =
-            (Math.random() * 10).toFixed(2);
-
         result.innerHTML = `
-            📈 <b>${data.stock}</b><br><br>
+            📈 <b>${stock}</b><br><br>
 
-            Predicted Price:
+            Current Price:
             <span class="green">
-            $${data.predictedPrice}
+                $${price.toFixed(2)}
             </span>
 
             <br><br>
 
-            Expected Growth:
+            Daily Change:
             <span class="green">
-            +${growth}%
+                ${change}
             </span>
 
             <br><br>
 
-            Risk Level:
-            Medium
+            Data Source:
+            Alpha Vantage
         `;
 
-        stockChart.data.labels.push(data.stock);
-
-        stockChart.data.datasets[0].data.push(
-            data.predictedPrice
-        );
-
+        // Update Chart
+        stockChart.data.labels.push(stock);
+        stockChart.data.datasets[0].data.push(price);
         stockChart.update();
 
+        // Save History
         const li = document.createElement("li");
 
         li.innerHTML =
-            `${data.stock} → $${data.predictedPrice}`;
+            `${stock} → $${price.toFixed(2)}`;
 
         historyList.appendChild(li);
 
@@ -116,21 +116,26 @@ async function predictStock(){
             historyList.innerHTML
         );
 
-    }catch(error){
+    } catch (error) {
+
+        console.error(error);
 
         loader.style.display = "none";
 
-        result.innerHTML = "Server Error";
+        result.innerHTML =
+            "❌ Unable to fetch stock data.";
     }
 }
 
+// Load Saved History
 window.onload = () => {
 
     const savedHistory =
         localStorage.getItem("history");
 
-    if(savedHistory){
+    if (savedHistory) {
 
-        historyList.innerHTML = savedHistory;
+        historyList.innerHTML =
+            savedHistory;
     }
 };
